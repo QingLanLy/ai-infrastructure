@@ -1,14 +1,13 @@
 from langchain.chat_models import init_chat_model
-from deal_pilot.config.anthropic_settings import anthropic_settings
-from deal_pilot.utils.anthropic_compat import patch_nullable_cache_creation_usage
+from deal_pilot.config.openai_settings import openai_settings
 
 
 def create_model(**kwargs):
-    patch_nullable_cache_creation_usage()
     config = {
-        "model": anthropic_settings.default_model,
-        "thinking": {"type": "disabled"},
-        "model_provider": "anthropic",
+        "model": openai_settings.default_model,
+        "api_key": openai_settings.api_key,
+        "base_url": openai_settings.base_url,
+        "model_provider": "openai",
     }
     config.update(kwargs)
 
