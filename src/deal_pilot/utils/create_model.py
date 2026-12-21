@@ -10,6 +10,8 @@ def create_model(**kwargs):
         "model_provider": "openai",
     }
     config.update(kwargs)
+    if config["model_provider"] == "openai":
+        config["reasoning_effort"] = "none"
 
     model = init_chat_model(**config)
     return model
