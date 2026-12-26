@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "defaultActionId": "agent-dev",
+  "actions": [
+    {
+      "id": "agent-dev",
+      "name": "Agent 开发服务",
+      "command": "make dev",
+      "cwd": ".",
+      "background": true,
+      "source": "agent",
+      "readiness": {
+        "outputPatterns": ["Server started in"],
+        "timeoutMs": 60000
+      },
+      "open": {
+        "type": "terminal"
+      }
+    }
+  ]
+}
