@@ -1,6 +1,6 @@
 DS ?= all
 
-.PHONY: build dev debug course course-push test-benchmark
+.PHONY: docker-recreate build dev debug course course-push test-benchmark test-units
 
 docker-recreate:
 	docker compose up -d --force-recreate
@@ -19,6 +19,9 @@ course:
 
 test-benchmark:
 	BENCHMARK_DATASET="$(DS)" uv run pytest -q -s --tb=no tests/benchmarks/test_benchmark.py
+
+test-units:
+	uv run pytest -q tests/units
 
 course-push:
 	@[ -n "$(SHA)" ] || (echo "请提供提交 hash: make course-push SHA=<hash>" && exit 1)
