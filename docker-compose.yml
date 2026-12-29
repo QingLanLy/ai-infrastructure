@@ -13,7 +13,7 @@ services:
       langfuse-clickhouse:
         condition: service_healthy
     environment: &langfuse-worker-env
-      NEXTAUTH_URL: http://localhost:3001
+      NEXTAUTH_URL: http://localhost:3000
       DATABASE_URL: postgresql://root:123456@langfuse-postgres:5432/postgres
       SALT: "RVuAZ+bRLoevuDIkTEBVh4+1PwyqzMqdJX/JkpoakJc="
       ENCRYPTION_KEY: "44ad9d6e24f2a9767db8e26b8de1234a0b755f3f22d4c67a5a5e139029a6cc17"
@@ -60,7 +60,7 @@ services:
     restart: always
     depends_on: *langfuse-depends-on
     ports:
-      - 3001:3000
+      - 3000:3000
     environment:
       <<: *langfuse-worker-env
       NEXTAUTH_SECRET: "qdP9/aeqtuYFR45IiGxB/8SaGeqqCqYPaUUgemrbung="
@@ -221,6 +221,12 @@ services:
         volume:
           nocopy: true
       - nacos_logs:/home/nacos/logs
+      # 插件启停状态：修改本地 JSON 后重启 Nacos 生效。
+      - type: bind
+        source: ./docker/nacos/plugin-states.json
+        target: /home/nacos/data/plugin/plugin-states.json
+        bind:
+          create_host_path: false
 
   opensandbox-server:
     image: docker.io/opensandbox/server:release-1.1.0
